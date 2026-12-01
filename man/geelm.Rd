@@ -18,10 +18,10 @@ geelm(
 \arguments{
 \item{formula}{(\code{formula})\cr model formula, possibly including an offset.}
 
-\item{id}{(\code{name})\cr variable in \code{data} identifying the clusters.}
+\item{id}{(\code{name})\cr variable in \code{data} identifying the clusters. Required.}
 
 \item{waves}{(\code{name})\cr numeric variable in \code{data} giving the time ordering
-within clusters. Only the ordering is used.}
+within clusters. Only the ordering is used. Required.}
 
 \item{data}{(\code{data.frame})\cr input data.}
 

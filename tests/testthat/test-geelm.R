@@ -361,6 +361,17 @@ test_that("geelm fails for invalid inputs", {
   expect_error(fit_geelm("exchangeable", data = data), "waves must be numeric")
 })
 
+test_that("geelm fails when id or waves are not specified", {
+  expect_error(
+    geelm(geelm_formula, waves = .waves, data = geelm_data, family = stats::binomial()),
+    "id must be specified"
+  )
+  expect_error(
+    geelm(geelm_formula, id = .id, data = geelm_data, family = stats::binomial()),
+    "waves must be specified"
+  )
+})
+
 test_that("geelm fails for unstructured correlation with too few subjects", {
   # 6 correlation parameters but only 5 subjects.
   data <- geelm_data[geelm_data$.id %in% geelm_ids_4[1:5], ]
@@ -448,4 +459,39 @@ test_that("geelm_fit can skip the sandwich estimator", {
   expect_identical(dim(as.matrix(result$naiv.var)), c(4L, 4L))
   sandwich <- fit_geelm("exchangeable")
   expect_equal(unname(result$beta), unname(coef(sandwich)))
+})
+
+test_that("fit_gee gives the expected QIC and fitted values for all correlation structures", {
+  # Reference values computed with `geeasy::geelm()` version 0.1.3 on the same data.
+  expected <- list(
+    "unstructured" = list(
+      qic = c(302.767472, 303.226407, -147.613203, 3.770533),
+      fitted = c(0.9313313, 0.9313313, 0.9786097, 0.8731228)
+    ),
+    "toeplitz" = list(
+      qic = c(302.619727, 303.091465, -147.545733, 3.764131),
+      fitted = c(0.9350177, 0.9350177, 0.9797358, 0.8778489)
+    ),
+    "compound symmetry" = list(
+      qic = c(302.533667, 303.064808, -147.532404, 3.734429),
+      fitted = c(0.9376609, 0.9376609, 0.9798407, 0.8805375)
+    ),
+    "auto-regressive" = list(
+      qic = c(302.505858, 303.062589, -147.531295, 3.721634),
+      fitted = c(0.9381494, 0.9381494, 0.9795438, 0.8811164)
+    )
+  )
+  for (cor_struct in names(expected)) {
+    result <- fit_gee(vars = fev_vars, data = fev_data, cor_struct = cor_struct)
+    expect_equal(
+      unname(QIC(result)[c("QIC", "QICu", "Quasi Lik", "CIC")]),
+      expected[[cor_struct]]$qic,
+      tolerance = 1e-7
+    )
+    expect_equal(
+      unname(result$fitted.values[c(1, 100, 300, 537)]),
+      expected[[cor_struct]]$fitted,
+      tolerance = 1e-6
+    )
+  }
 })

@@ -57,9 +57,9 @@ geelm_control <- function(init.beta = NULL, init.phi = 1,
 #' (e.g. `summary()`, `QIC()`) as well as with `emmeans`.
 #'
 #' @param formula (`formula`)\cr model formula, possibly including an offset.
-#' @param id (`name`)\cr variable in `data` identifying the clusters.
+#' @param id (`name`)\cr variable in `data` identifying the clusters. Required.
 #' @param waves (`name`)\cr numeric variable in `data` giving the time ordering
-#'   within clusters. Only the ordering is used.
+#'   within clusters. Only the ordering is used. Required.
 #' @param data (`data.frame`)\cr input data.
 #' @param family (`family`)\cr error distribution and link function.
 #' @param corstr (`string`)\cr correlation structure, one of `"independence"`,
@@ -73,6 +73,9 @@ geelm <- function(formula, id, waves, data,
                   family, corstr = "exchangeable", Mv = 1,
                   control = geelm_control()) {
   thiscall <- match.call()
+  # Unlike `geeasy::geelm()`, there are no defaults for `id` and `waves`: `fit_gee()` always passes both.
+  if (is.null(thiscall$id)) stop("id must be specified")
+  if (is.null(thiscall$waves)) stop("waves must be specified")
 
   corstr <- match.arg(corstr, c("independence", "exchangeable", "ar1", "m-dependent", "unstructured"))
   if (corstr == "m-dependent") {
@@ -115,9 +118,9 @@ geelm <- function(formula, id, waves, data,
   }
   dat$waves <- NULL
 
-  # Missing values.
-  dropind <- which(!stats::complete.cases(dat))
+  # Missing values. The positions of dropped rows are needed to restore the input order.
   dat <- stats::na.omit(dat)
+  dropind <- as.integer(stats::na.action(dat))
 
   X <- stats::model.matrix(formula, dat)
   Y <- stats::model.response(dat)
