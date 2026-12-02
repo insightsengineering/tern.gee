@@ -15,9 +15,10 @@ by random effects in the model.
 This vignette shows the general purpose and syntax of the `tern.gee` R
 package which provides an interface for GEEs within the `tern`
 framework. This package builds upon some of the GEE functionality
-included in the `geepack` and `geeasy` R packages. Within this package,
-we have implemented GEEs in R in such a way that they can easily be
-embedded into a `shiny` application. See
+included in the `geepack` R package and adapts the GEE fitting engine
+from the `geeasy` package. Within this package, we have implemented GEEs
+in R in such a way that they can easily be embedded into a `shiny`
+application. See
 [`teal.modules.clinical::tm_a_gee()`](https://insightsengineering.github.io/teal.modules.clinical/latest-tag/reference/tm_a_gee.html)
 and the [`teal.modules.clinical`
 package](https://insightsengineering.github.io/teal.modules.clinical/)
@@ -82,15 +83,10 @@ Poisson regression, etc. as alternative options.
 `  ``)``,`\
 `  data ``=`` ``fev_data`\
 `)`\
-`#> Registered S3 methods overwritten by 'geeasy':`\
-`#>   method       from   `\
-`#>   drop1.geeglm MESS   `\
-`#>   drop1.geem   MESS   `\
-`#>   plot.geeglm  geepack`\
 `fev_fit`\
 `#> `\
 `#> Call:`\
-`#> geeasy::geelm(formula = formula, id = .id, waves = .waves, data = data, `\
+`#> geelm(formula = formula, id = .id, waves = .waves, data = data, `\
 `#>     family = family$object, corstr = cor_details$str, Mv = cor_details$mv, `\
 `#>     control = family$control)`\
 `#> `\

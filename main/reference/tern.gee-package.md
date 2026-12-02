@@ -30,3 +30,17 @@ Authors:
 Other contributors:
 
 - F. Hoffmann-La Roche AG \[copyright holder, funder\]
+
+- Anne Helby Petersen (Author of the 'geeasy' code adapted in R/geelm.R)
+  \[contributor, copyright holder\]
+
+- Lee McDaniel (Author of the 'geeM' code adapted in R/geelm.R)
+  \[contributor, copyright holder\]
+
+- Nick Henderson (Author of the 'geeM' code adapted in R/geelm.R)
+  \[contributor, copyright holder\]
+
+- Melanie Prague (Contributed weighting code to 'geeM') \[contributor\]
+
+- Søren Højsgaard (Author of the 'geeasy' code adapted in R/geelm.R)
+  \[contributor, copyright holder\]

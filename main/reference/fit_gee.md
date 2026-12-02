@@ -64,7 +64,7 @@ df$AVAL <- as.integer(fev_data$FEV1 > 30)
 fit_gee(vars = vars_gee(arm = "ARMCD"), data = df)
 #> 
 #> Call:
-#> geeasy::geelm(formula = formula, id = .id, waves = .waves, data = data, 
+#> geelm(formula = formula, id = .id, waves = .waves, data = data, 
 #>     family = family$object, corstr = cor_details$str, Mv = cor_details$mv, 
 #>     control = family$control)
 #> 
@@ -87,7 +87,7 @@ fit_gee(vars = vars_gee(arm = "ARMCD"), data = df)
 fit_gee(vars = vars_gee(arm = "ARMCD"), data = df, cor_struct = "compound symmetry")
 #> 
 #> Call:
-#> geeasy::geelm(formula = formula, id = .id, waves = .waves, data = data, 
+#> geelm(formula = formula, id = .id, waves = .waves, data = data, 
 #>     family = family$object, corstr = cor_details$str, Mv = cor_details$mv, 
 #>     control = family$control)
 #> 
