@@ -1,4 +1,4 @@
-# tern.gee 0.1.6.9001
+# tern.gee 0.1.7
 
 * Removed the dependency on `geeasy`. The GEE fitting engine needed by `fit_gee()` (adapted from
   `geeasy` and `geeM`) is now part of `tern.gee`, with `Matrix` as a new dependency (#87).
